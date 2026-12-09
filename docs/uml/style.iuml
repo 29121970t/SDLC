@@ -1,0 +1,97 @@
+' Единый стиль UML-диаграмм «КиноВектор».
+' Соответствует примерам из задания: белый фон, тонкие чёрные линии,
+' белые заливки фигур, шрифт без засечек, без теней и градиентов.
+' Подключается директивой: !include style.iuml
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 12
+skinparam ArrowColor #000000
+skinparam ArrowThickness 1
+
+skinparam noteBackgroundColor #FFFFFF
+skinparam noteBorderColor #000000
+skinparam noteFontColor #000000
+skinparam noteFontName "Arial"
+skinparam noteFontSize 11
+
+skinparam actorBackgroundColor #FFFFFF
+skinparam actorBorderColor #000000
+skinparam actorFontColor #000000
+skinparam actorFontName "Arial"
+skinparam actorFontSize 12
+
+skinparam usecaseBackgroundColor #FFFFFF
+skinparam usecaseBorderColor #000000
+skinparam usecaseFontColor #000000
+skinparam usecaseFontName "Arial"
+skinparam usecaseFontSize 11
+
+skinparam rectangleBackgroundColor #FFFFFF
+skinparam rectangleBorderColor #000000
+skinparam packageBackgroundColor #FFFFFF
+skinparam packageBorderColor #000000
+
+skinparam stateBackgroundColor #FFFFFF
+skinparam stateBorderColor #000000
+skinparam stateFontColor #000000
+skinparam stateFontName "Arial"
+skinparam stateFontSize 12
+
+skinparam activityBackgroundColor #FFFFFF
+skinparam activityBorderColor #000000
+skinparam activityFontColor #000000
+skinparam activityFontName "Arial"
+skinparam activityFontSize 12
+skinparam conditionStyle diamond
+skinparam conditionEndStyle diamond
+skinparam activityDiamondBackgroundColor #FFFFFF
+skinparam activityDiamondBorderColor #000000
+skinparam activityDiamondFontColor #000000
+skinparam activityStartColor #000000
+skinparam activityEndColor #000000
+skinparam activityBarColor #FFFFFF
+skinparam partitionBackgroundColor #FFFFFF
+skinparam partitionBorderColor #000000
+skinparam partitionFontColor #000000
+skinparam partitionFontName "Arial"
+skinparam partitionFontSize 13
+skinparam partitionFontStyle bold
+skinparam swimlaneBackgroundColor #FFFFFF
+skinparam swimlaneBorderColor #000000
+skinparam swimlaneTitleBackgroundColor #FFFFFF
+skinparam swimlaneTitleFontColor #000000
+
+skinparam sequenceActorBackgroundColor #FFFFFF
+
+skinparam participantBackgroundColor #FFFFFF
+skinparam participantBorderColor #000000
+skinparam participantFontColor #000000
+skinparam databaseBackgroundColor #FFFFFF
+skinparam databaseBorderColor #000000
+skinparam databaseFontColor #000000
+skinparam collectionsBackgroundColor #FFFFFF
+skinparam collectionsBorderColor #000000
+skinparam collectionsFontColor #000000
+skinparam sequenceActorBorderColor #000000
+skinparam sequenceActorFontColor #000000
+skinparam sequenceParticipantBackgroundColor #FFFFFF
+skinparam sequenceParticipantBorderColor #000000
+skinparam sequenceParticipantFontColor #000000
+skinparam sequenceLifeLineBorderColor #000000
+skinparam sequenceLifeLineBackgroundColor #FFFFFF
+skinparam sequenceArrowColor #000000
+skinparam sequenceArrowFontColor #000000
+skinparam sequenceResponseArrowColor #000000
+skinparam sequenceResponseArrowFontColor #000000
+skinparam sequenceActivationBackgroundColor #FFFFFF
+skinparam sequenceActivationBorderColor #000000
+skinparam sequenceGroupBackgroundColor #FFFFFF
+skinparam sequenceGroupBorderColor #000000
+skinparam sequenceGroupFontColor #000000
+skinparam sequenceDividerBackgroundColor #FFFFFF
+skinparam sequenceDividerBorderColor #000000
+skinparam sequenceDividerFontColor #000000
+skinparam sequenceReferenceBackgroundColor #FFFFFF
+skinparam sequenceReferenceBorderColor #000000

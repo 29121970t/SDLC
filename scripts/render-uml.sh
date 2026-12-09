@@ -11,7 +11,10 @@ fi
 
 for file in *.puml; do
   echo "Сборка $file"
-  plantuml -tpng -Sdpi=200 "$file"
+  # Явно включаем headless-режим: сборка документации не должна зависеть
+  # от наличия графической сессии/X11 на CI или сервере.
+  JAVA_TOOL_OPTIONS="${JAVA_TOOL_OPTIONS:-} -Djava.awt.headless=true" \
+    plantuml -tpng -Sdpi=200 "$file"
 done
 
 echo "Готово: PNG обновлены в $ROOT/docs/uml"

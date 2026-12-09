@@ -237,7 +237,7 @@
 - **Title**: Обмен сообщениями при поиске и оценке
 - **Viewpoint**: Взаимодействие UML
 - **Representation**: Диаграмма `sequence-search.puml` показывает участников поиска: `Vue.js 3`, `CatalogController`, `CatalogService`, `KinoRepository`, PostgreSQL. Сообщения отражают проверку параметров, чтение каталога, фильтрацию и пагинацию, а также альтернативу «ничего не найдено». Диаграмма `sequence-rate.puml` показывает оценку фильма: `RatingController` проверяет сессию через `AuthService`, `RatingService` валидирует значение, обновляет оценку и агрегат, затем `RecommendationService` инвалидирует кэш. Диаграммы уточняют текстовое представление DV-06 и используют контракты DV-05.
-- **More Information**: UC-01, UC-03, UC-05, UC-09; SYS-F-01, F-05, F-08, F-14; ADR-003, ADR-007, ADR-008.
+- **More Information**: UC-03, UC-05, UC-09; SYS-F-05, F-08, F-14; ADR-003, ADR-007, ADR-008.
 
 ![Диаграмма последовательности поиска](uml/sequence-search.png)
 
@@ -248,16 +248,18 @@
 - **ID**: DV-13-traceability
 - **Title**: Связь требований, прецедентов и диаграмм
 - **Viewpoint**: Трассировка динамики
-- **Representation**: Матрица связывает системные требования, прецеденты, диаграммы поведения и проектные представления. Правило согласованности: каждый прецедент имеет хотя бы одну поведенческую диаграмму, каждая диаграмма ссылается на прецеденты, а каждый поток завершается постусловием. Изменение требования проходит через CR и приводит к обновлению затронутых диаграмм и спецификаций.
+- **Representation**: Матрица связывает системные требования, прецеденты, диаграммы поведения и проектные представления. Каждый прецедент представлен на use-case диаграмме; ключевые сценарии UC-03…UC-06, UC-08…UC-10 и UC-13…UC-14 дополнительно раскрыты activity, state или sequence диаграммами. Каждая поведенческая диаграмма ссылается на прецеденты, а каждая спецификация содержит постусловие. Изменение требования проходит через CR и приводит к обновлению затронутых диаграмм и спецификаций.
 - **More Information**: `docs/specifications.md`, раздел 4; SYS-F-01…F-24, SYS-NF-11; ADR-008.
 
 | Требование | Прецедент | Диаграммы | Представление |
 |------------|-----------|-----------|---------------|
-| SYS-F-01 | UC-01 | sequence-rate | DV-12 |
-| SYS-F-04…F-07, F-24 | UC-02…UC-04 | activity-search, sequence-search | DV-10, DV-12 |
+| SYS-F-01 | UC-01 | usecase | DV-09 |
+| SYS-F-04 | UC-02 | activity-search | DV-10 |
+| SYS-F-05, F-06, F-24 | UC-03 | activity-search, sequence-search | DV-10, DV-12 |
+| SYS-F-07, F-11 | UC-04 | activity-search | DV-10 |
 | SYS-F-08 | UC-05 | activity-rate, sequence-rate | DV-10, DV-12 |
 | SYS-F-09, F-10 | UC-06, UC-13, UC-14 | state-review | DV-11 |
-| SYS-F-11, F-12 | UC-07, UC-08 | activity-rate, state-recommendation | DV-10, DV-11 |
+| SYS-F-11, F-12 | UC-07, UC-08 | usecase, state-recommendation | DV-09, DV-11 |
 | SYS-F-13…F-15 | UC-09, UC-10 | activity-rate, state-recommendation | DV-10, DV-11 |
 | SYS-F-16, F-17 | UC-15, UC-16 | usecase | DV-09 |
 | SYS-F-22, F-23 | UC-11, UC-12 | usecase | DV-09 |

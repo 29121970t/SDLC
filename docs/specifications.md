@@ -436,13 +436,13 @@
 
 | Прецедент | Системные требования | Диаграммы поведения |
 |-----------|----------------------|---------------------|
-| UC-01 | SYS-F-01 | sequence-rate (проверка сессии) |
+| UC-01 | SYS-F-01 | usecase |
 | UC-02 | SYS-F-04 | activity-search |
 | UC-03 | SYS-F-05, SYS-F-06, SYS-F-24 | activity-search, sequence-search |
-| UC-04 | SYS-F-07, SYS-F-11 | activity-search, activity-rate |
+| UC-04 | SYS-F-07, SYS-F-11 | activity-search |
 | UC-05 | SYS-F-08 | activity-rate, sequence-rate |
 | UC-06 | SYS-F-09, SYS-NF-11 | state-review |
-| UC-07 | SYS-F-11 | activity-rate |
+| UC-07 | SYS-F-11 | usecase |
 | UC-08 | SYS-F-12 | state-recommendation |
 | UC-09 | SYS-F-14, SYS-F-15, SYS-F-13 | activity-rate, state-recommendation, sequence-rate |
 | UC-10 | SYS-F-13 | state-recommendation |

@@ -1,11 +1,18 @@
 @startuml
+!include style.iuml
 ' Диаграмма последовательности: оценка фильма и пересчёт рекомендаций (UC-05, UC-09)
 ' Сборка: plantuml -tpng sequence-rate.puml
-skinparam backgroundColor #FFFFFF
-skinparam shadowing false
-skinparam defaultFontName "Times New Roman"
 skinparam sequenceMessageAlign left
 skinparam responseMessageBelowArrow true
+title sd rate_movie
+skinparam titleBorderColor #000000
+skinparam titleBackgroundColor #FFFFFF
+skinparam titleFontName "Arial"
+skinparam titleFontSize 12
+skinparam diagramBorderColor #000000
+skinparam diagramBorderThickness 1
+skinparam diagramBorderRoundCorner 0
+hide footbox
 
 actor "Зритель" as User
 participant "Vue.js 3" as UI
@@ -17,29 +24,45 @@ database "PostgreSQL" as DB
 participant "RecommendationService" as Rec
 
 User -> UI : выбрать оценку 1–10
+activate UI
 UI -> Controller : POST /api/ratings
+activate Controller
 Controller -> Auth : проверить сессию и роль
+activate Auth
 Auth --> Controller : пользователь
+deactivate Auth
 Controller -> Service : rate(userId, filmId, value)
+activate Service
 Service -> Service : проверить 1 ≤ value ≤ 10
 Service -> Repo : upsertRating(...)
+activate Repo
 Repo -> DB : INSERT ... ON CONFLICT
+activate DB
+deactivate DB
 Service -> Repo : listRatingsByFilm(filmId)
 Repo -> DB : SELECT value FROM ratings
 DB --> Repo : оценки
 Repo --> Service : Rating[]
+deactivate Repo
 Service -> Service : пересчитать средний рейтинг
 Service -> Repo : updateFilm(средний рейтинг)
 Service -> Rec : invalidate(userId)
+activate Rec
 Rec --> Service : кэш сброшен
+deactivate Rec
 Service --> Controller : Rating
+deactivate Service
 Controller --> UI : 200 OK
+deactivate Controller
 UI --> User : новый средний рейтинг
 
 opt пересчёт ленты
   UI -> Rec : GET /api/recommendations
+  activate Rec
   Rec --> UI : лента с объяснениями
+  deactivate Rec
   UI --> User : обновлённые рекомендации
 end
+deactivate UI
 
 @enduml

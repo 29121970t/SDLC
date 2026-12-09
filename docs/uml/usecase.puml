@@ -1,22 +1,20 @@
 @startuml
 ' Диаграмма вариантов использования сервиса «КиноВектор»
-' Сборка: plantuml -tpng usecase.puml
+' Сборка: plantuml -tpng -Sdpi=200 usecase.puml
+!include style.iuml
 left to right direction
-skinparam backgroundColor #FFFFFF
-skinparam shadowing false
-skinparam defaultFontName "Times New Roman"
-skinparam usecaseFontName "Times New Roman"
-skinparam actorFontName "Times New Roman"
-skinparam usecaseFontSize 12
-skinparam actorFontSize 12
-skinparam packageStyle rectangle
+skinparam linetype ortho
+skinparam nodesep 52
+skinparam ranksep 28
+scale 0.78
 
 actor "Гость" as Guest
 actor "Зритель" as Viewer
 actor "Контент-администратор" as Admin
 actor "Модератор" as Moderator
-actor "TMDB API" as TMDB <<внешняя система>>
-actor "SMTP-сервер" as SMTP <<внешняя система>>
+actor "TMDB API" as TMDB
+actor "SMTP-сервер" as SMTP
+
 
 rectangle "КиноВектор" {
   usecase "UC-01\nРегистрация и вход" as UC01
@@ -35,43 +33,46 @@ rectangle "КиноВектор" {
   usecase "UC-14\nЖалоба на рецензию" as UC14
   usecase "UC-15\nАдминистрирование\nкаталога" as UC15
   usecase "UC-16\nИмпорт метаданных\nTMDB по ID" as UC16
+
+  ' Скрытые связи задают компактную сетку 4×4 внутри границы системы.
+  UC01 -[hidden]right- UC02
+  UC02 -[hidden]right- UC03
+  UC03 -[hidden]right- UC04
+  UC05 -[hidden]right- UC06
+  UC06 -[hidden]right- UC07
+  UC07 -[hidden]right- UC08
+  UC09 -[hidden]right- UC10
+  UC10 -[hidden]right- UC11
+  UC11 -[hidden]right- UC12
+  UC13 -[hidden]right- UC14
+  UC14 -[hidden]right- UC15
+  UC15 -[hidden]right- UC16
+  UC04 -[hidden]down- UC05
+  UC08 -[hidden]down- UC09
+  UC12 -[hidden]down- UC13
 }
 
-Guest --> UC01
-Guest --> UC02
-Guest --> UC03
-Guest --> UC04
-
-Viewer --> UC02
-Viewer --> UC03
-Viewer --> UC04
+Guest -right-> UC01
+Guest -right-> UC02
+Guest -right-> UC03
+Guest -right-> UC04
+Viewer -right-> UC02
+Viewer -right-> UC03
+Viewer -right-> UC04
 Viewer --> UC05
 Viewer --> UC06
 Viewer --> UC07
 Viewer --> UC08
 Viewer --> UC09
 Viewer --> UC11
+Viewer --> UC12
 Viewer --> UC14
-
-Admin --> UC15
-Moderator --> UC13
-TMDB --> UC16
-SMTP --> UC12
+Admin -left-> UC15
+Moderator -left-> UC13
+TMDB -left-> UC16
+SMTP -left-> UC12
 
 UC09 <.. UC10 : <<extend>>
 UC13 <.. UC14 : <<extend>>
-UC15 ..> UC16 : <<include>>
-
-note right of UC10
-  Реакция «нравится» или
-  «не нравится» уточняет
-  персональную ленту
-end note
-
-note bottom of UC16
-  Импорт выполняется
-  с предпросмотром
-  и кэшем на 24 ч
-end note
-
+UC15 -[dotted]right-> UC16 : <<include>>
 @enduml

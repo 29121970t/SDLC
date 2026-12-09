@@ -1,12 +1,16 @@
 @startuml
+!include style.iuml
 ' Диаграмма состояний: жизненный цикл рецензии (UC-06, UC-13, UC-14)
 ' Сборка: plantuml -tpng state-review.puml
-skinparam backgroundColor #FFFFFF
-skinparam shadowing false
-skinparam defaultFontName "Times New Roman"
-skinparam stateFontName "Times New Roman"
-skinparam stateFontSize 12
 
+title state machine review
+skinparam titleBorderColor #000000
+skinparam titleBackgroundColor #FFFFFF
+skinparam titleFontName "Arial"
+skinparam titleFontSize 12
+skinparam diagramBorderColor #000000
+skinparam diagramBorderThickness 1
+skinparam diagramBorderRoundCorner 0
 hide empty description
 
 state "Черновик" as Draft
