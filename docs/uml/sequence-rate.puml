@@ -1,0 +1,45 @@
+@startuml
+' Диаграмма последовательности: оценка фильма и пересчёт рекомендаций (UC-05, UC-09)
+' Сборка: plantuml -tpng sequence-rate.puml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName "Times New Roman"
+skinparam sequenceMessageAlign left
+skinparam responseMessageBelowArrow true
+
+actor "Зритель" as User
+participant "Vue.js 3" as UI
+participant "RatingController" as Controller
+participant "AuthService" as Auth
+participant "RatingService" as Service
+participant "KinoRepository" as Repo
+database "PostgreSQL" as DB
+participant "RecommendationService" as Rec
+
+User -> UI : выбрать оценку 1–10
+UI -> Controller : POST /api/ratings
+Controller -> Auth : проверить сессию и роль
+Auth --> Controller : пользователь
+Controller -> Service : rate(userId, filmId, value)
+Service -> Service : проверить 1 ≤ value ≤ 10
+Service -> Repo : upsertRating(...)
+Repo -> DB : INSERT ... ON CONFLICT
+Service -> Repo : listRatingsByFilm(filmId)
+Repo -> DB : SELECT value FROM ratings
+DB --> Repo : оценки
+Repo --> Service : Rating[]
+Service -> Service : пересчитать средний рейтинг
+Service -> Repo : updateFilm(средний рейтинг)
+Service -> Rec : invalidate(userId)
+Rec --> Service : кэш сброшен
+Service --> Controller : Rating
+Controller --> UI : 200 OK
+UI --> User : новый средний рейтинг
+
+opt пересчёт ленты
+  UI -> Rec : GET /api/recommendations
+  Rec --> UI : лента с объяснениями
+  UI --> User : обновлённые рекомендации
+end
+
+@enduml

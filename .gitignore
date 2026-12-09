@@ -1,4 +1,5 @@
 build/
+.pgdata/
 *.o
 *.obj
 *.exe

@@ -1,0 +1,77 @@
+@startuml
+' Диаграмма вариантов использования сервиса «КиноВектор»
+' Сборка: plantuml -tpng usecase.puml
+left to right direction
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName "Times New Roman"
+skinparam usecaseFontName "Times New Roman"
+skinparam actorFontName "Times New Roman"
+skinparam usecaseFontSize 12
+skinparam actorFontSize 12
+skinparam packageStyle rectangle
+
+actor "Гость" as Guest
+actor "Зритель" as Viewer
+actor "Контент-администратор" as Admin
+actor "Модератор" as Moderator
+actor "TMDB API" as TMDB <<внешняя система>>
+actor "SMTP-сервер" as SMTP <<внешняя система>>
+
+rectangle "КиноВектор" {
+  usecase "UC-01\nРегистрация и вход" as UC01
+  usecase "UC-02\nПросмотр каталога" as UC02
+  usecase "UC-03\nПоиск и фильтрация" as UC03
+  usecase "UC-04\nПросмотр карточки фильма" as UC04
+  usecase "UC-05\nОценка фильма" as UC05
+  usecase "UC-06\nНаписание рецензии" as UC06
+  usecase "UC-07\nИстория просмотров" as UC07
+  usecase "UC-08\nОнбординг предпочтений" as UC08
+  usecase "UC-09\nПерсональная лента" as UC09
+  usecase "UC-10\nОбратная связь\nпо рекомендации" as UC10
+  usecase "UC-11\nУправление подборками" as UC11
+  usecase "UC-12\nПросмотр дайджеста" as UC12
+  usecase "UC-13\nМодерация рецензий" as UC13
+  usecase "UC-14\nЖалоба на рецензию" as UC14
+  usecase "UC-15\nАдминистрирование\nкаталога" as UC15
+  usecase "UC-16\nИмпорт метаданных\nTMDB по ID" as UC16
+}
+
+Guest --> UC01
+Guest --> UC02
+Guest --> UC03
+Guest --> UC04
+
+Viewer --> UC02
+Viewer --> UC03
+Viewer --> UC04
+Viewer --> UC05
+Viewer --> UC06
+Viewer --> UC07
+Viewer --> UC08
+Viewer --> UC09
+Viewer --> UC11
+Viewer --> UC14
+
+Admin --> UC15
+Moderator --> UC13
+TMDB --> UC16
+SMTP --> UC12
+
+UC09 <.. UC10 : <<extend>>
+UC13 <.. UC14 : <<extend>>
+UC15 ..> UC16 : <<include>>
+
+note right of UC10
+  Реакция «нравится» или
+  «не нравится» уточняет
+  персональную ленту
+end note
+
+note bottom of UC16
+  Импорт выполняется
+  с предпросмотром
+  и кэшем на 24 ч
+end note
+
+@enduml

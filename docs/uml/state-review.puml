@@ -1,0 +1,40 @@
+@startuml
+' Диаграмма состояний: жизненный цикл рецензии (UC-06, UC-13, UC-14)
+' Сборка: plantuml -tpng state-review.puml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName "Times New Roman"
+skinparam stateFontName "Times New Roman"
+skinparam stateFontSize 12
+
+hide empty description
+
+state "Черновик" as Draft
+state "На модерации" as Pending
+state "Опубликована" as Published
+state "Отклонена" as Rejected
+state "Архив" as Archived
+
+[*] --> Draft : создать рецензию\n(20–2000 символов)
+Draft --> Pending : отправить\nна модерацию
+Pending --> Published : одобрить
+Pending --> Rejected : отклонить
+Published --> Pending : жалоба достигла\nпорога
+Published --> Archived : снять с публикации
+Rejected --> Draft : доработать
+Archived --> [*]
+Rejected --> [*] : удалить
+
+note right of Pending
+  В очереди модератора:
+  автор, фильм,
+  число жалоб
+end note
+
+note right of Published
+  Видна в карточке фильма;
+  жалоба не скрывает
+  рецензию сразу
+end note
+
+@enduml

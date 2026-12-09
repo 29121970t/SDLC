@@ -1,0 +1,34 @@
+@startuml
+' Диаграмма последовательности: поиск и фильтрация (UC-03)
+' Сборка: plantuml -tpng sequence-search.puml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName "Times New Roman"
+skinparam sequenceMessageAlign left
+skinparam responseMessageBelowArrow true
+
+actor "Гость или зритель" as User
+participant "Vue.js 3" as UI
+participant "CatalogController" as Controller
+participant "CatalogService" as Service
+participant "KinoRepository" as Repo
+database "PostgreSQL" as DB
+
+User -> UI : ввести запрос и фильтры
+UI -> Controller : GET /api/movies?query=...
+Controller -> Service : search(SearchQuery)
+Service -> Service : проверить диапазоны
+Service -> Repo : listFilms()
+Repo -> DB : SELECT ... FROM films
+DB --> Repo : строки результата
+Repo --> Service : Film[]
+Service -> Service : фильтрация, сортировка,\nпагинация
+Service --> Controller : SearchResult
+Controller --> UI : JSON (items, total, page)
+UI --> User : карточки результатов
+
+alt ничего не найдено
+  UI --> User : подсказка и популярные фильмы
+end
+
+@enduml

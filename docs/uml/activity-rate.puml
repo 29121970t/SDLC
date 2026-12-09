@@ -1,0 +1,35 @@
+@startuml
+' Диаграмма активности: оценка фильма и обновление рекомендаций (UC-05, UC-09)
+' Сборка: plantuml -tpng activity-rate.puml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName "Times New Roman"
+skinparam activityFontName "Times New Roman"
+skinparam activityFontSize 12
+skinparam ArrowColor #333333
+
+|Зритель|
+start
+:Открыть карточку фильма;
+:Выбрать оценку от 1 до 10;
+:Нажать «Сохранить»;
+
+|КиноВектор|
+if (Пользователь\nавторизован?) then (нет)
+  :Предложить войти;
+  stop
+endif
+if (Оценка в диапазоне\n1–10?) then (нет)
+  :Показать ошибку\nвалидации;
+  stop
+endif
+:Сохранить новую оценку\nили обновить существующую;
+:Пересчитать средний\nрейтинг фильма;
+:Инвалидировать кэш\nрекомендаций зрителя;
+:Пересчитать персональную\nленту;
+
+|Зритель|
+:Увидеть обновлённый\nсредний рейтинг;
+:Получить новые\nрекомендации;
+stop
+@enduml
