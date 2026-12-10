@@ -1,0 +1,64 @@
+@startuml
+!include style.iuml
+' Диаграмма развёртывания: размещение компонентов «КиноВектор» (ЛР6)
+' Сборка: plantuml -tpng -Sdpi=200 deployment.puml
+
+title deployment model kinovector
+skinparam titleBorderColor #000000
+skinparam titleBackgroundColor #FFFFFF
+skinparam titleFontName "Arial"
+skinparam titleFontSize 12
+skinparam diagramBorderColor #000000
+skinparam diagramBorderThickness 1
+skinparam diagramBorderRoundCorner 0
+skinparam linetype ortho
+scale 0.82
+
+node "Рабочее место зрителя" as Client {
+  artifact "Vue.js 3 SPA" as Frontend <<target>>
+  artifact "Браузер" as Browser
+}
+
+node "Сервер приложения" as AppHost {
+  node "Модульный монолит" as App {
+    artifact "Drogon web app" as Web <<target>>
+    artifact "kinovector_core.a" as Core <<implemented>>
+    artifact "kinovector_cli" as Cli <<implemented>>
+  }
+}
+
+node "Сервер данных" as DataHost {
+  database "PostgreSQL 16\nkinovector" as Database <<implemented>>
+}
+
+node "Сервер кэша" as CacheHost {
+  artifact "Redis 7" as Redis <<target>>
+}
+
+cloud "TMDB API" as Tmdb <<external>>
+cloud "SMTP-сервер" as Smtp <<external>>
+cloud "S3-совместимое\nхранилище" as S3 <<external>>
+
+Browser --> Frontend : loads
+Frontend --> Web : HTTPS / REST JSON
+Web --> Core : links
+Cli --> Core : links
+Core --> Database : libpq / SQL
+Core --> Redis : sessions / cache
+Core --> Tmdb : HTTPS / timeout 3 s
+Core --> Smtp : SMTP
+Core --> S3 : HTTPS / posters
+
+note right of Core
+  Фактически проверено:
+  C++20 core, CLI,
+  InMemoryRepository,
+  PostgresRepository.
+end note
+
+note bottom of Web
+  Целевой web-слой из SDD;
+  подключается к уже реализованному core.
+end note
+
+@enduml

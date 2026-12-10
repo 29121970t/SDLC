@@ -1,0 +1,173 @@
+@startuml
+!include style.iuml
+' Диаграмма классов: доменная модель и сервисный слой (ЛР6)
+' Сборка: plantuml -tpng -Sdpi=200 class.puml
+
+title class model kinovector
+skinparam titleBorderColor #000000
+skinparam titleBackgroundColor #FFFFFF
+skinparam titleFontName "Arial"
+skinparam titleFontSize 12
+skinparam diagramBorderColor #000000
+skinparam diagramBorderThickness 1
+skinparam diagramBorderRoundCorner 0
+left to right direction
+skinparam linetype ortho
+scale 0.78
+hide circle
+
+package "Доменная модель" {
+  class User {
+    +id: Id
+    +email: string
+    +displayName: string
+    +role: Role
+  }
+
+  class Film {
+    +id: Id
+    +title: string
+    +year: int
+    +genres: vector<string>
+    +actors: vector<string>
+    +directors: vector<string>
+    +averageRating: double
+    +ratingCount: int
+  }
+
+  class Rating {
+    +userId: Id
+    +filmId: Id
+    +value: int
+    +ratedAt: Clock
+  }
+
+  class Review {
+    +id: Id
+    +userId: Id
+    +filmId: Id
+    +body: string
+    +status: ReviewStatus
+    +reportCount: int
+  }
+
+  class Collection {
+    +id: Id
+    +ownerId: Id
+    +title: string
+    +isPublic: bool
+    +filmIds: vector<Id>
+  }
+
+  class Recommendation {
+    +filmId: Id
+    +score: double
+    +explanation: string
+  }
+
+  class SearchQuery
+  class SearchResult
+  class Digest
+}
+
+package "Сервисный слой" {
+  class AuthService {
+    +registerUser(email, displayName, role): Id
+    +login(email): optional<User>
+  }
+
+  class CatalogService {
+    +addFilm(film): Id
+    +updateFilm(film)
+    +detail(filmId): optional<Film>
+    +search(query): SearchResult
+  }
+
+  class RatingService {
+    +rate(userId, filmId, value): Rating
+    +userRating(userId, filmId): optional<Rating>
+  }
+
+  class ReviewService {
+    +create(userId, filmId, body, spoiler): Id
+    +submit(reviewId)
+    +moderate(moderatorId, reviewId, approve)
+    +report(reporterId, reviewId)
+  }
+
+  class CollectionService {
+    +create(ownerId, title, isPublic): Id
+    +addFilm(ownerId, collectionId, filmId)
+    +setPublic(ownerId, collectionId, isPublic)
+  }
+
+  class HistoryService {
+    +record(userId, filmId, watchedAt)
+    +list(userId): vector<WatchEvent>
+    +clear(userId)
+  }
+
+  class RecommendationService {
+    +recommend(userId, limit): vector<Recommendation>
+    +feedback(userId, filmId, liked)
+  }
+
+  class DigestService {
+    +weekly(userId): Digest
+  }
+
+  class AdminService {
+    +createFilm(adminId, film): Id
+    +updateFilm(adminId, film)
+    +importFromTmdb(adminId, tmdbId): Id
+  }
+}
+
+package "Порт хранения" {
+  interface KinoRepository {
+    +createUser(user): Id
+    +findUser(id): optional<User>
+    +createFilm(film): Id
+    +listFilms(): vector<Film>
+    +upsertRating(rating)
+    +createReview(review): Id
+    +createCollection(collection): Id
+    +appendHistory(event)
+    +savePreferences(userId, genres)
+    +saveFeedback(userId, filmId, liked)
+  }
+
+  class InMemoryRepository
+  class PostgresRepository
+}
+
+interface TmdbClient {
+  +fetchById(tmdbId): optional<Film>
+}
+class StubTmdbClient
+
+KinoRepository <|.. InMemoryRepository
+KinoRepository <|.. PostgresRepository
+TmdbClient <|.. StubTmdbClient
+
+User "1" <-- "0..*" Rating : userId
+Film "1" <-- "0..*" Rating : filmId
+User "1" <-- "0..*" Review : author
+Film "1" <-- "0..*" Review : filmId
+User "1" <-- "0..*" Collection : ownerId
+Collection ..> Film : filmIds
+Recommendation ..> Film : filmId
+
+AuthService ..> KinoRepository : repository
+CatalogService ..> KinoRepository : repository
+RatingService ..> KinoRepository : repository
+ReviewService ..> KinoRepository : repository
+CollectionService ..> KinoRepository : repository
+HistoryService ..> KinoRepository : repository
+RecommendationService ..> KinoRepository : repository
+DigestService ..> KinoRepository : repository
+DigestService --> RecommendationService
+AdminService ..> KinoRepository : repository
+AdminService ..> TmdbClient : tmdb
+
+@enduml

@@ -1,0 +1,70 @@
+@startuml
+!include style.iuml
+' Диаграмма компонентов: состав модульного монолита и внешние интерфейсы (ЛР6)
+' Сборка: plantuml -tpng -Sdpi=200 component.puml
+
+title component model kinovector
+skinparam titleBorderColor #000000
+skinparam titleBackgroundColor #FFFFFF
+skinparam titleFontName "Arial"
+skinparam titleFontSize 12
+skinparam diagramBorderColor #000000
+skinparam diagramBorderThickness 1
+skinparam diagramBorderRoundCorner 0
+left to right direction
+skinparam linetype ortho
+scale 0.82
+
+rectangle "КиноВектор" {
+  component "Vue.js 3\n+ Bootstrap 5" as UI <<target>>
+  component "REST API\nDrogon" as API <<target>>
+  component "kinovector_core\nC++20" as Core <<implemented>>
+  component "CLI / demo" as CLI <<implemented>>
+
+  interface "REST/JSON" as RestPort
+  interface "KinoRepository" as RepositoryPort
+
+  component "AuthService" as Auth
+  component "CatalogService" as Catalog
+  component "RatingService" as Rating
+  component "ReviewService" as Review
+  component "RecommendationService" as Recommendation
+  component "AdminService" as Admin
+  component "PostgresRepository" as PgRepo <<implemented>>
+  component "InMemoryRepository" as MemRepo <<implemented>>
+}
+
+database "PostgreSQL 16" as PostgreSQL <<implemented>>
+component "Redis 7\nсессии и кэш" as Redis <<target>>
+cloud "TMDB API" as Tmdb <<external>>
+cloud "SMTP-сервер" as Smtp <<external>>
+cloud "S3-хранилище\nпостеров" as S3 <<external>>
+
+UI --> RestPort : HTTP/HTTPS
+RestPort - API : provided
+API --> Core : calls
+CLI --> Core : calls
+Core *-- Auth
+Core *-- Catalog
+Core *-- Rating
+Core *-- Review
+Core *-- Recommendation
+Core *-- Admin
+Core ..> RepositoryPort : required
+RepositoryPort <|.. PgRepo
+RepositoryPort <|.. MemRepo
+PgRepo --> PostgreSQL : libpq / SQL
+Core ..> Redis : target adapter
+Admin ..> Tmdb : import by ID
+Core ..> Smtp : target adapter
+Core ..> S3 : target adapter
+
+note right of Core
+  Реализовано в ЛР5:
+  домен, сервисы, CLI,
+  два репозитория и тесты.
+  Web/API и внешние адаптеры
+  остаются целевыми компонентами.
+end note
+
+@enduml

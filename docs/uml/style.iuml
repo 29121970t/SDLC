@@ -95,3 +95,44 @@ skinparam sequenceDividerBorderColor #000000
 skinparam sequenceDividerFontColor #000000
 skinparam sequenceReferenceBackgroundColor #FFFFFF
 skinparam sequenceReferenceBorderColor #000000
+
+skinparam classBackgroundColor #FFFFFF
+skinparam classBorderColor #000000
+skinparam classFontColor #000000
+skinparam classFontName "Arial"
+skinparam classFontSize 11
+skinparam classAttributeIconSize 0
+skinparam classStereotypeFontColor #000000
+skinparam classArrowColor #000000
+skinparam classArrowThickness 1
+
+skinparam componentStyle uml2
+skinparam componentBackgroundColor #FFFFFF
+skinparam componentBorderColor #000000
+skinparam componentFontColor #000000
+skinparam componentFontName "Arial"
+skinparam componentFontSize 11
+skinparam componentStereotypeFontColor #000000
+skinparam componentArrowColor #000000
+skinparam componentArrowThickness 1
+
+skinparam nodeBackgroundColor #FFFFFF
+skinparam nodeBorderColor #000000
+skinparam nodeFontColor #000000
+skinparam nodeFontName "Arial"
+skinparam nodeFontSize 11
+skinparam artifactBackgroundColor #FFFFFF
+skinparam artifactBorderColor #000000
+skinparam artifactFontColor #000000
+skinparam artifactFontName "Arial"
+skinparam artifactFontSize 11
+skinparam cloudBackgroundColor #FFFFFF
+skinparam cloudBorderColor #000000
+skinparam cloudFontColor #000000
+skinparam cloudFontName "Arial"
+skinparam cloudFontSize 11
+skinparam interfaceBackgroundColor #FFFFFF
+skinparam interfaceBorderColor #000000
+skinparam interfaceFontColor #000000
+skinparam interfaceFontName "Arial"
+skinparam interfaceFontSize 11
