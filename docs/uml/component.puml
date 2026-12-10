@@ -40,24 +40,18 @@ cloud "TMDB API" as Tmdb <<external>>
 cloud "SMTP-сервер" as Smtp <<external>>
 cloud "S3-хранилище\nпостеров" as S3 <<external>>
 
-UI --> RestPort : HTTP/HTTPS
-RestPort - API : provided
-API --> Core : calls
-CLI --> Core : calls
-Core *-- Auth
-Core *-- Catalog
-Core *-- Rating
-Core *-- Review
-Core *-- Recommendation
-Core *-- Admin
+UI --> RestPort : HTTP
+RestPort - API
+API --> Core
+CLI --> Core
 Core ..> RepositoryPort : required
 RepositoryPort <|.. PgRepo
 RepositoryPort <|.. MemRepo
-PgRepo --> PostgreSQL : libpq / SQL
-Core ..> Redis : target adapter
+PgRepo --> PostgreSQL : SQL
+Core ..> Redis
 Admin ..> Tmdb : import by ID
-Core ..> Smtp : target adapter
-Core ..> S3 : target adapter
+Core ..> Smtp
+Core ..> S3
 
 note right of Core
   Реализовано в ЛР5:

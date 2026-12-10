@@ -47,8 +47,10 @@ package "Доменная модель" {
     +userId: Id
     +filmId: Id
     +body: string
+    +spoiler: bool
     +status: ReviewStatus
     +reportCount: int
+    +createdAt: Clock
   }
 
   class Collection {
@@ -65,12 +67,37 @@ package "Доменная модель" {
     +explanation: string
   }
 
-  class SearchQuery
-  class SearchResult
-  class Digest
+  class WatchEvent {
+    +userId: Id
+    +filmId: Id
+    +watchedAt: Clock
+  }
+
+  class SearchQuery {
+    +text: string
+    +genres: vector<string>
+    +yearFrom: int
+    +yearTo: int
+    +minRating: double
+    +sort: SortOrder
+    +page: int
+    +pageSize: int
+  }
+
+  class SearchResult {
+    +items: vector<Film>
+    +total: int
+    +page: int
+    +pageSize: int
+  }
+
+  class Digest {
+    +items: vector<Recommendation>
+    +subject: string
+  }
 }
 
-package "Сервисный слой" {
+package "Сервисный слой" as Services {
   class AuthService {
     +registerUser(email, displayName, role): Id
     +login(email): optional<User>
@@ -137,14 +164,24 @@ package "Порт хранения" {
     +saveFeedback(userId, filmId, liked)
   }
 
-  class InMemoryRepository
-  class PostgresRepository
+  class InMemoryRepository {
+    +userCount(): size_t
+    +filmCount(): size_t
+  }
+
+  class PostgresRepository {
+    +applySchema(schemaSql)
+    +resetData()
+  }
 }
 
 interface TmdbClient {
   +fetchById(tmdbId): optional<Film>
 }
-class StubTmdbClient
+class StubTmdbClient {
+  +add(tmdbId, film)
+  +fetchById(tmdbId): optional<Film>
+}
 
 KinoRepository <|.. InMemoryRepository
 KinoRepository <|.. PostgresRepository
@@ -158,16 +195,8 @@ User "1" <-- "0..*" Collection : ownerId
 Collection ..> Film : filmIds
 Recommendation ..> Film : filmId
 
-AuthService ..> KinoRepository : repository
-CatalogService ..> KinoRepository : repository
-RatingService ..> KinoRepository : repository
-ReviewService ..> KinoRepository : repository
-CollectionService ..> KinoRepository : repository
-HistoryService ..> KinoRepository : repository
-RecommendationService ..> KinoRepository : repository
-DigestService ..> KinoRepository : repository
+Services ..> KinoRepository : uses repository
 DigestService --> RecommendationService
-AdminService ..> KinoRepository : repository
 AdminService ..> TmdbClient : tmdb
 
 @enduml

@@ -40,14 +40,14 @@ cloud "SMTP-сервер" as Smtp <<external>>
 cloud "S3-совместимое\nхранилище" as S3 <<external>>
 
 Browser --> Frontend : loads
-Frontend --> Web : HTTPS / REST JSON
-Web --> Core : links
-Cli --> Core : links
-Core --> Database : libpq / SQL
-Core --> Redis : sessions / cache
-Core --> Tmdb : HTTPS / timeout 3 s
+Frontend --> Web : HTTPS
+Web --> Core
+Cli --> Core
+Core --> Database : SQL
+Core --> Redis : Redis
+Core --> Tmdb : HTTPS
 Core --> Smtp : SMTP
-Core --> S3 : HTTPS / posters
+Core --> S3 : HTTPS
 
 note right of Core
   Фактически проверено:
